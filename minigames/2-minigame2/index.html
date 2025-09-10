@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Personalizada</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🤔 Trivia Personalizada</h1>
+            <div class="score-info">
+                <span>Pergunta: <span id="currentQuestion">1</span>/<span id="totalQuestions">2</span></span>
+                <span>Pontos: <span id="score">0</span></span>
+                <button onclick="goHome()">🏠 Menu</button>
+            </div>
+        </div>
+
+        <div class="question-container" id="questionContainer">
+            <div class="question-card">
+                <h2 id="questionText">Carregando pergunta...</h2>
+                <div class="answers" id="answersContainer">
+                     Answers will be generated here 
+                </div>
+            </div>
+        </div>
+
+        <div class="result-screen hidden" id="resultScreen">
+            <h2>🎉 Quiz Completo!</h2>
+            <p>Sua pontuação final: <span id="finalScore">0</span>/<span id="maxScore">2</span></p>
+            <div class="result-message" id="resultMessage"></div>
+            <button onclick="restartQuiz()">🔄 Jogar Novamente</button>
+            <button onclick="goHome()">🏠 Menu Principal</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

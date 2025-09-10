@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle das Fotos do Casal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🧩 Puzzle das Fotos do Casal</h1>
+            <div class="controls">
+                <span class="level-info">Fase: <span id="currentLevel">1</span>/10</span>
+                <div class="timer">⏱️ <span id="timer">00:00</span></div>
+                <button onclick="goHome()" class="btn-home">🏠 Menu</button>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <div class="puzzle-container">
+                <div class="puzzle-grid" id="puzzleGrid">
+                    <!-- 25 puzzle pieces will be generated here -->
+                </div>
+            </div>
+            
+            <div class="scrambled-area">
+                <h3>Peças Embaralhadas</h3>
+                <div class="scrambled-pieces" id="scrambledPieces">
+                    <!-- Scrambled pieces will be generated here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="level-complete hidden" id="levelComplete">
+            <h2>🎉 Parabéns!</h2>
+            <p>Você completou a fase <span id="completedLevel"></span>!</p>
+            <p>Tempo: <span id="completionTime"></span></p>
+            <button onclick="nextLevel()" class="btn-next">Próxima Fase ➡️</button>
+            <button onclick="goHome()" class="btn-home-complete">Menu Principal 🏠</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

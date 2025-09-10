@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotos Caindo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>📸 Fotos Caindo</h1>
+            <div class="game-info">
+                <span>Pontos: <span id="score">0</span></span>
+                <span>Vidas: <span id="lives">3</span></span>
+                <span>Nível: <span id="level">1</span></span>
+                <button onclick="toggleGame()" id="playBtn">▶️ Iniciar</button>
+                <button onclick="goHome()">🏠 Menu</button>
+            </div>
+        </div>
+
+        <div class="game-area" id="gameArea">
+            <div class="player" id="player">🤗</div>
+             Falling items will be spawned here 
+        </div>
+
+        <div class="instructions">
+            <p>Use as setas ← → ou A/D para mover. Colete 💕 e evite 💔!</p>
+        </div>
+
+        <div class="game-over hidden" id="gameOver">
+            <h2>💔 Game Over</h2>
+            <p>Pontuação final: <span id="finalScore">0</span></p>
+            <button onclick="resetGame()">🔄 Jogar Novamente</button>
+            <button onclick="goHome()">🏠 Menu Principal</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

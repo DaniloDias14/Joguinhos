@@ -1,0 +1,356 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Press Start 2P", monospace;
+  /* Updated background to Minecraft-style grass and dirt blocks */
+  background: #4a7c59;
+  background-image: linear-gradient(45deg, #5d8a6a 25%, transparent 25%),
+    linear-gradient(-45deg, #5d8a6a 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #5d8a6a 75%),
+    linear-gradient(-45deg, transparent 75%, #5d8a6a 75%),
+    radial-gradient(circle at 25% 25%, #8b4513 2px, transparent 2px),
+    radial-gradient(circle at 75% 75%, #654321 2px, transparent 2px);
+  background-size: 60px 60px, 60px 60px, 60px 60px, 60px 60px, 30px 30px, 30px 30px;
+  background-position: 0 0, 0 30px, 30px -30px, -30px 0px, 0 0, 15px 15px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Main Menu Styles */
+.main-menu {
+  /* Faster animation speed */
+  animation: fadeIn 0.5s ease-in;
+}
+
+.title {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 4px 4px 0px #333;
+  color: #a16207;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  margin-bottom: 2rem;
+  color: #4b5563;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.menu-btn {
+  background: #a16207;
+  border: 4px solid #92400e;
+  color: white;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-family: "Press Start 2P", monospace;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 4px 4px 0px #92400e;
+}
+
+.menu-btn:hover {
+  background: #d97706;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #92400e;
+}
+
+.menu-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #92400e;
+}
+
+/* Game Selection Styles */
+.game-selection h2 {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  text-shadow: 3px 3px 0px #333;
+  color: #a16207;
+}
+
+.game-world {
+  position: relative;
+  /* Increased size from 600px to 800px to make the wheel bigger */
+  width: 800px;
+  height: 800px;
+  margin: 0 auto 2rem;
+  background: radial-gradient(circle, #fefce8 0%, #f3f4f6 100%);
+  border: 6px solid #a16207;
+  border-radius: 20px;
+  box-shadow: 8px 8px 0px #92400e;
+}
+
+.path-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.game-path {
+  stroke: #a16207;
+  stroke-width: 6;
+  fill: none;
+  opacity: 0.7;
+}
+
+.boss-path {
+  stroke: #e63946;
+  stroke-width: 4;
+  fill: none;
+  opacity: 0.8;
+}
+
+.boss-battle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(45deg, #e63946, #dc2626);
+  border: 6px solid #991b1b;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(230, 57, 70, 0.5), 4px 4px 0px #991b1b;
+  transition: all 0.3s ease;
+  animation: fireGlow 2s ease-in-out infinite alternate;
+}
+
+.boss-battle:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 0 30px rgba(230, 57, 70, 0.8), 6px 6px 0px #991b1b;
+}
+
+.boss-battle .boss-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(2px 2px 0px #991b1b);
+}
+
+.boss-battle h3 {
+  font-size: 0.6rem;
+  color: white;
+  text-shadow: 2px 2px 0px #991b1b;
+}
+
+.game-icon-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  /* Increased radius from -200px to -300px for bigger circle and better spacing */
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-300px) rotate(calc(-1 * var(--angle)));
+  cursor: pointer;
+  /* Faster transition speed */
+  transition: all 0.2s ease;
+}
+
+.game-icon-container:hover:not(.disabled) {
+  /* Updated hover transform with new radius */
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-310px) rotate(calc(-1 * var(--angle))) scale(1.1);
+}
+
+.game-icon-container.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.game-icon-block {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  background: #a16207;
+  border: 4px solid #92400e;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 0px #92400e;
+  margin-bottom: 0.5rem;
+}
+
+.game-icon-container:hover:not(.disabled) .game-icon-block {
+  background: #d97706;
+  box-shadow: 6px 6px 0px #92400e;
+}
+
+.game-icon-block .game-icon {
+  font-size: 2rem;
+  filter: drop-shadow(2px 2px 0px #92400e);
+}
+
+.game-number {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #e63946;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: bold;
+  border: 2px solid #991b1b;
+  box-shadow: 2px 2px 0px #991b1b;
+}
+
+.game-icon-container h4 {
+  font-size: 0.5rem;
+  color: #4b5563;
+  text-align: center;
+  max-width: 100px;
+  line-height: 1.2;
+  text-shadow: 1px 1px 0px white;
+}
+
+/* Credits Styles */
+.credits h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.credits-content {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.credits-content p {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* Back Button */
+.back-btn {
+  background: #a16207;
+  border: 4px solid #92400e;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.8rem;
+  font-family: "Press Start 2P", monospace;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 4px 4px 0px #92400e;
+}
+
+.back-btn:hover {
+  background: #d97706;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #92400e;
+}
+
+.back-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #92400e;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fireGlow {
+  0% {
+    box-shadow: 0 0 20px rgba(230, 57, 70, 0.5), 4px 4px 0px #991b1b;
+  }
+  100% {
+    box-shadow: 0 0 30px rgba(230, 57, 70, 0.8), 4px 4px 0px #991b1b;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .game-world {
+    /* Updated mobile size proportionally */
+    width: 500px;
+    height: 500px;
+  }
+
+  .game-icon-container {
+    /* Updated mobile radius proportionally */
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-180px) rotate(calc(-1 * var(--angle)));
+  }
+
+  .game-icon-container:hover:not(.disabled) {
+    /* Updated mobile hover transform */
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-190px) rotate(calc(-1 * var(--angle))) scale(1.1);
+  }
+
+  .boss-battle {
+    width: 100px;
+    height: 100px;
+  }
+
+  .boss-battle .boss-icon {
+    font-size: 2rem;
+  }
+
+  .boss-battle h3 {
+    font-size: 0.5rem;
+  }
+
+  .game-icon-block {
+    width: 60px;
+    height: 60px;
+  }
+
+  .game-icon-block .game-icon {
+    font-size: 1.5rem;
+  }
+
+  .game-icon-container h4 {
+    font-size: 0.4rem;
+    max-width: 80px;
+  }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Jogos - Presente de Aniversário</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="main-menu" id="mainMenu">
+            <h1 class="title">🎮 Mini Jogos</h1>
+            <p class="subtitle">Presente Especial de Aniversário</p>
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="showGameSelection()">
+                    <span class="btn-icon">🎯</span>
+                    Jogar
+                </button>
+                <button class="menu-btn" onclick="showCredits()">
+                    <span class="btn-icon">👥</span>
+                    Créditos
+                </button>
+            </div>
+        </div>
+
+        <div class="game-selection hidden" id="gameSelection">
+            <h2>Escolha seu Minigame</h2>
+            <!-- Replaced grid layout with circular layout and paths -->
+            <div class="game-world">
+                <!-- Path connections -->
+                <svg class="path-svg" viewBox="0 0 800 800">
+                    <!-- Outer circle paths connecting minigames -->
+                    <path class="game-path" d="M 400 100 A 300 300 0 0 1 612 188" stroke-dasharray="10,5"/>
+                    <path class="game-path" d="M 612 188 A 300 300 0 0 1 700 400" stroke-dasharray="10,5"/>
+                    <path class="game-path" d="M 700 400 A 300 300 0 0 1 612 612" stroke-dasharray="10,5"/>
+                    <path class="game-path" d="M 612 612 A 300 300 0 0 1 400 700" stroke-dasharray="10,5"/>
+                    <path class="game-path" d="M 400 700 A 300 300 0 0 1 188 612" stroke-dasharray="10,5"/>
+                    <path class="game-path" d="M 188 612 A 300 300 0 0 1 100 400" stroke-dasharray="10,5"/>
+                    <path class="game-path" d="M 100 400 A 300 300 0 0 1 188 188" stroke-dasharray="10,5"/>
+                    <path class="game-path" d="M 188 188 A 300 300 0 0 1 400 100" stroke-dasharray="10,5"/>
+                    
+                    <!-- Paths to center boss -->
+                    <path class="boss-path" d="M 400 100 L 400 250" stroke-dasharray="8,4"/>
+                    <path class="boss-path" d="M 612 188 L 506 294" stroke-dasharray="8,4"/>
+                    <path class="boss-path" d="M 700 400 L 550 400" stroke-dasharray="8,4"/>
+                    <path class="boss-path" d="M 612 612 L 506 506" stroke-dasharray="8,4"/>
+                    <path class="boss-path" d="M 400 700 L 400 550" stroke-dasharray="8,4"/>
+                    <path class="boss-path" d="M 188 612 L 294 506" stroke-dasharray="8,4"/>
+                    <path class="boss-path" d="M 100 400 L 250 400" stroke-dasharray="8,4"/>
+                    <path class="boss-path" d="M 188 188 L 294 294" stroke-dasharray="8,4"/>
+                </svg>
+
+                <!-- Central Boss Battle -->
+                <div class="boss-battle" onclick="openBoss()">
+                    <div class="boss-icon">🔥</div>
+                    <h3>BOSS FINAL</h3>
+                </div>
+
+                <!-- Minigame icons positioned in circle -->
+                <div class="game-icon-container" style="--angle: 0deg" onclick="openGame(1)">
+                    <div class="game-icon-block">
+                        <div class="game-icon">🧩</div>
+                        <span class="game-number">1</span>
+                    </div>
+                    <h4>Puzzle das Fotos</h4>
+                </div>
+
+                <div class="game-icon-container" style="--angle: 36deg" onclick="openGame(2)">
+                    <div class="game-icon-block">
+                        <div class="game-icon">🤔</div>
+                        <span class="game-number">2</span>
+                    </div>
+                    <h4>Trivia Personalizada</h4>
+                </div>
+
+                <div class="game-icon-container" style="--angle: 72deg" onclick="openGame(3)">
+                    <div class="game-icon-block">
+                        <div class="game-icon">🎵</div>
+                        <span class="game-number">3</span>
+                    </div>
+                    <h4>Jogo de Ritmo</h4>
+                </div>
+
+                <div class="game-icon-container" style="--angle: 108deg" onclick="openGame(4)">
+                    <div class="game-icon-block">
+                        <div class="game-icon">🃏</div>
+                        <span class="game-number">4</span>
+                    </div>
+                    <h4>Jogo da Memória</h4>
+                </div>
+
+                <div class="game-icon-container disabled" style="--angle: 144deg" onclick="openGame(5)">
+                    <div class="game-icon-block">
+                        <div class="game-icon">🌀</div>
+                        <span class="game-number">5</span>
+                    </div>
+                    <h4>Labirinto</h4>
+                </div>
+
+                <div class="game-icon-container disabled" style="--angle: 180deg" onclick="openGame(6)">
+                    <div class="game-icon-block">
+                        <div class="game-icon">🎶</div>
+                        <span class="game-number">6</span>
+                    </div>
+                    <h4>Qual é a Música</h4>
+                </div>
+
+                <div class="game-icon-container disabled" style="--angle: 216deg" onclick="openGame(7)">
+                    <div class="game-icon-block">
+                        <div class="game-icon">🔤</div>
+                        <span class="game-number">7</span>
+                    </div>
+                    <h4>Caça Palavras</h4>
+                </div>
+
+                <div class="game-icon-container disabled" style="--angle: 252deg" onclick="openGame(8)">
+                    <div class="game-icon-block">
+                        <div class="game-icon">🧱</div>
+                        <span class="game-number">8</span>
+                    </div>
+                    <h4>Tetris</h4>
+                </div>
+
+                <div class="game-icon-container" style="--angle: 288deg" onclick="openGame(9)">
+                    <div class="game-icon-block">
+                        <div class="game-icon">📸</div>
+                        <span class="game-number">9</span>
+                    </div>
+                    <h4>Fotos Caindo</h4>
+                </div>
+
+                <div class="game-icon-container disabled" style="--angle: 324deg" onclick="openGame(10)">
+                    <div class="game-icon-block">
+                        <div class="game-icon">💌</div>
+                        <span class="game-number">10</span>
+                    </div>
+                    <h4>Correio do Amor</h4>
+                </div>
+            </div>
+            <button class="back-btn" onclick="showMainMenu()">← Voltar</button>
+        </div>
+
+        <div class="credits hidden" id="credits">
+            <h2>Créditos</h2>
+            <div class="credits-content">
+                <p>🎂 Presente de Aniversário Especial</p>
+                <p>💝 Feito com muito carinho</p>
+                <p>🎮 10 Minigames Personalizados</p>
+                <p>❤️ Para alguém muito especial</p>
+            </div>
+            <button class="back-btn" onclick="showMainMenu()">← Voltar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

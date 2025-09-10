@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Ritmo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🎵 Jogo de Ritmo</h1>
+            <div class="game-info">
+                <span>Música: <span id="currentSong">Delírios</span></span>
+                <span>Pontos: <span id="score">0</span></span>
+                <span>Combo: <span id="combo">0</span></span>
+                <button onclick="goHome()">🏠 Menu</button>
+            </div>
+        </div>
+
+        <audio id="gameAudio" preload="auto" loop>
+            <source src="audio/delirios.mp3" type="audio/mpeg">
+            Seu navegador não suporta áudio HTML5.
+        </audio>
+
+        <div class="game-area">
+            <div class="track-container">
+                <div class="track" data-key="a">
+                    <div class="track-line"></div>
+                    <div class="hit-zone">A</div>
+                </div>
+                <div class="track" data-key="s">
+                    <div class="track-line"></div>
+                    <div class="hit-zone">S</div>
+                </div>
+                <div class="track" data-key="d">
+                    <div class="track-line"></div>
+                    <div class="hit-zone">D</div>
+                </div>
+                <div class="track" data-key="f">
+                    <div class="track-line"></div>
+                    <div class="hit-zone">F</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="playBtn" onclick="toggleGame()">▶️ Iniciar</button>
+            <button onclick="resetGame()">🔄 Reiniciar</button>
+            <div class="volume-control">
+                <label for="volumeSlider">🔊</label>
+                <input type="range" id="volumeSlider" min="0" max="100" value="70" onchange="adjustVolume(this.value)">
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p>Pressione as teclas A, S, D, F quando as notas chegarem na zona de acerto!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

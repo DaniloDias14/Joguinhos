@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Memória</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🃏 Jogo da Memória</h1>
+            <div class="game-info">
+                <span>Pares: <span id="pairs">0</span>/20</span>
+                <span>Tentativas: <span id="attempts">0</span></span>
+                <span>Tempo: <span id="timer">00:00</span></span>
+                <button onclick="resetGame()">🔄 Reiniciar</button>
+                <button onclick="goHome()">🏠 Menu</button>
+            </div>
+        </div>
+
+        <div class="game-board" id="gameBoard">
+             Cards will be generated here 
+        </div>
+
+        <div class="victory-screen hidden" id="victoryScreen">
+            <h2>🎉 Parabéns!</h2>
+            <p>Você completou o jogo da memória!</p>
+            <div class="final-stats">
+                <p>Tempo final: <span id="finalTime">00:00</span></p>
+                <p>Tentativas: <span id="finalAttempts">0</span></p>
+            </div>
+            <button onclick="resetGame()">🔄 Jogar Novamente</button>
+            <button onclick="goHome()">🏠 Menu Principal</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
